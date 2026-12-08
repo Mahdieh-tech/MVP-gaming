@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import AuthItems from "@/components/layout/AuthItems";
 import CartLink from "@/components/layout/CartLink";
+import Skeleton from "@/components/ui/Skeleton";
 
 export default function Header() {
   return (
@@ -18,11 +21,15 @@ export default function Header() {
             <li>
               <CartLink />
             </li>
-            <li>
-              <Link href="/login" className="hover:text-foreground">
-                Log in
-              </Link>
-            </li>
+            <Suspense
+              fallback={
+                <li aria-hidden="true">
+                  <Skeleton className="h-4 w-14" />
+                </li>
+              }
+            >
+              <AuthItems />
+            </Suspense>
           </ul>
         </nav>
       </div>

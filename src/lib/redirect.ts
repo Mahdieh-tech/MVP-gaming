@@ -15,3 +15,8 @@ export function getSafeRedirectPath(
     return fallback;
   }
 }
+
+// Builds a link to another auth page, keeping the page the user wanted.
+export function withNext(path: string, next: string): string {
+  return next === "/" ? path : `${path}?next=${encodeURIComponent(next)}`;
+}
