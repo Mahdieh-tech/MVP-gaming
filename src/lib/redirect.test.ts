@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getSafeRedirectPath } from "@/lib/redirect";
+import { getSafeRedirectPath, withNext } from "@/lib/redirect";
 
 describe("getSafeRedirectPath", () => {
   it("allows a normal path", () => {
@@ -39,5 +39,16 @@ describe("getSafeRedirectPath", () => {
 
   it("uses a custom fallback", () => {
     expect(getSafeRedirectPath("//evil.com", "/orders")).toBe("/orders");
+  });
+});
+describe("withNext", () => {
+  it("returns the plain path when next is the home page", () => {
+    expect(withNext("/register", "/")).toBe("/register");
+  });
+
+  it("adds an encoded next parameter", () => {
+    expect(withNext("/register", "/orders?page=2")).toBe(
+      "/register?next=%2Forders%3Fpage%3D2",
+    );
   });
 });
